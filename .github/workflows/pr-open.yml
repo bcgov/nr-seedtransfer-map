@@ -33,6 +33,7 @@ jobs:
             package.json
             package-lock.json
             playwright.config.js
+            .github/workflows/pr-open.yml
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -47,7 +48,7 @@ jobs:
     name: E2E Playwright Tests
     needs: [validate]
     if: needs.validate.outputs.deploy == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Node.js
